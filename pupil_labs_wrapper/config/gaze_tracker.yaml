@@ -1,0 +1,35 @@
+gaze_tracker:
+  ros__parameters:
+    base_frame: base_link
+    # Tags that must be visible in one image for a pose
+    min_tags: 2
+    # Calibration files are saved as <calibration_dir>/<user_id>.yaml
+    calibration_dir: ~/.ros/pupil_gaze
+    calibration_duration: 30.0
+
+    scene_image_topic: pupil_labs/scene_img
+    scene_camera_info_topic: pupil_labs/scene_camera_info
+    glasses_imu_topic: pupil_labs/imu
+    gaze_topic: pupil_labs/gaze
+    zed_image_topic: /zed/zed_node/left/image_rect_color
+    zed_camera_info_topic: /zed/zed_node/left/camera_info
+    zed_imu_topic: /zed/zed_node/imu/data
+    odom_topic: /odom
+
+    # A ZED and a glasses image closer in time than this are paired (s)
+    max_sync_dt: 0.05
+    # Measurement noise
+    tag_rot_sigma: 0.02  # rad
+    tag_pos_sigma: 0.02  # m
+    gravity_sigma: 0.05  # unit vector
+    use_heading_update: true
+    heading_sigma: 0.15  # rad; large because motors and batteries bend magnetic headings
+
+    # Used until the user is calibrated
+    imu_to_camera_rpy: [0.0, 0.0, 0.0]
+    pivot_to_camera: [0.0, -0.08, 0.10]  # m, scene camera frame (y down, z forward)
+
+    # Gaze hits on the plane z = floor_height in base_link
+    floor_height: 0.0
+    max_gaze_range: 10.0
+    tf_rate: 50.0
