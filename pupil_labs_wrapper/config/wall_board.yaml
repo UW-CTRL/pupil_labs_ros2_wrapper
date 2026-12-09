@@ -1,0 +1,17 @@
+# Layout of the ArUco board on the wall.
+#
+# Print it with: ros2 run pupil_labs_wrapper make_wall_board <this file> board.png --dpi 300
+# then check one tag's side with a ruler: tag_size must match the printed size exactly.
+# Mount it flat at about seated eye height, where both the ZED and the user see it.
+#
+# Board frame: origin at the centre of the top-left tag, x to the right, y up, z out of the
+# wall. Instead of a grid you can list tags one by one:
+#   tags:
+#     - {id: 10, size: 0.15, position: [0.0, 0.0, 0.0], rpy: [0.0, 0.0, 0.0]}
+dictionary: DICT_4X4_50
+grid:
+  rows: 2
+  cols: 3
+  tag_size: 0.15  # m, the black square's side
+  spacing: 0.05  # m, white gap between tags
+  first_id: 0
